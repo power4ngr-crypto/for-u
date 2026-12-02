@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="en"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>For You, Always.</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=DM+Sans:wght@300;400;500&amp;display=swap" rel="stylesheet">
 
 <style>
 :root {
@@ -369,13 +368,13 @@ input[type=file]{
 </style>
 </head>
 
-<body>
+<body class="">
 
 <!-- OWNER TOP BAR -->
 <div class="owner-bar" id="ownerBar">
  <span>✦ OWNER EDIT MODE</span>
  <div style="display:flex;gap:8px">
-  <button class="btn" style="padding:5px 12px;font-size:9px" onclick="exportCode()">SAVE & COPY CODE</button>
+  <button class="btn" style="padding:5px 12px;font-size:9px" onclick="exportCode()">SAVE &amp; COPY CODE</button>
   <button class="btn" style="padding:5px 12px;font-size:9px;border-color:#d97777;color:#f5b7b7" onclick="exitOwner()">EXIT</button>
  </div>
 </div>
@@ -400,11 +399,9 @@ input[type=file]{
   <span class="editable">OUR ARCHIVE</span>
   <span>01 / 05</span>
  </div>
- <p class="small editable">A collection of us</p>
- <h2 class="editable">Photographs.</h2>
- <p class="editable" style="font-size:12px;color:#b8c4d2;margin-top:8px">
-  Little frames of my favorite person.
- </p>
+ <p class="small editable">My collection</p>
+ <h2 class="editable">A Little Archive About You&nbsp;</h2>
+ <p class="editable" style="font-size:12px;color:#b8c4d2;margin-top:8px"><br></p>
 
  <div style="margin-top:18px">
   <button class="btn owner-only" onclick="addPhotoSlot()">+ ADD PHOTO</button>
@@ -413,292 +410,5 @@ input[type=file]{
  <div class="gallery" id="galleryGrid">
   <div class="photo">
    <button class="del-photo owner-only" onclick="removePhoto(this)">✕</button>
-   <div class="placeholder">01</div>
-   <img alt="Memory 1">
-   <input class="owner-only" type="file" accept="image/*" onchange="upload(this)">
-   <p class="editable">My favorite view.</p>
-  </div>
-  <div class="photo">
-   <button class="del-photo owner-only" onclick="removePhoto(this)">✕</button>
-   <div class="placeholder">02</div>
-   <img alt="Memory 2">
-   <input class="owner-only" type="file" accept="image/*" onchange="upload(this)">
-   <p class="editable">You & me.</p>
-  </div>
-  <div class="photo">
-   <button class="del-photo owner-only" onclick="removePhoto(this)">✕</button>
-   <div class="placeholder">03</div>
-   <img alt="Memory 3">
-   <input class="owner-only" type="file" accept="image/*" onchange="upload(this)">
-   <p class="editable">A lovely memory.</p>
-  </div>
-  <div class="photo">
-   <button class="del-photo owner-only" onclick="removePhoto(this)">✕</button>
-   <div class="placeholder">04</div>
-   <img alt="Memory 4">
-   <input class="owner-only" type="file" accept="image/*" onchange="upload(this)">
-   <p class="editable">Forever saved.</p>
-  </div>
- </div>
- <button class="btn back" onclick="go('home')">← BACK</button>
- <button class="btn next" onclick="go('music')">NEXT →</button>
-</section>
-
-<!-- MUSIC -->
-<section class="page" id="music">
- <div class="nav"><span class="editable">OUR SOUNDTRACK</span><span>02 / 05</span></div>
- <p class="small editable">A song for us</p>
- <h2 class="editable">Press Play.</h2>
- <p class="editable" style="font-size:12px;color:#b8c4d2">Some songs will always remind me of you.</p>
-
- <div class="music-card">
-  <p class="small editable" style="color:#526681">NOW PLAYING</p>
-  <div class="vinyl">
-   <div class="hole"></div>
-  </div>
-  <h2 class="editable" style="font-size:25px" id="songName">Our favorite song</h2>
-  <p class="editable">03.12.2026 · SIDE A</p>
-
-  <!-- KHUSUS OWNER UNTUK TEMPEL LINK SPOTIFY / YOUTUBE -->
-  <div class="song-input-wrap owner-box owner-only">
-   <p style="font-size:10px;letter-spacing:1px;margin:0 0 6px;color:#293950">TEMPEL LINK SPOTIFY ATAU YOUTUBE:</p>
-   <input type="text" id="songUrlInput" placeholder="https://open.spotify.com/track/... atau https://youtu.be/...">
-   <button class="btn" style="background:#253d60;color:white;padding:8px 18px" onclick="applySongLink()">SET SONG</button>
-  </div>
-
-  <!-- TEMPAT PLAYER MUNCUL -->
-  <div class="embed-box" id="embedContainer">
-   <div class="embed-empty">No song linked yet.</div>
-  </div>
- </div>
-
- <button class="btn back" onclick="go('gallery')">← BACK</button>
- <button class="btn next" onclick="go('letter')">NEXT →</button>
-</section>
-
-<!-- LETTER -->
-<section class="page" id="letter">
- <div class="nav"><span class="editable">PERSONAL CORRESPONDENCE</span><span>03 / 05</span></div>
- <p class="small editable">Written for you</p>
- <h2 class="editable">Dear, You.</h2>
-
- <div class="letter-wrap">
-  <div class="envelope" onclick="openLetter()" id="envelope">
-   <p class="editable">PRIVATE LETTER</p>
-   <h2 class="editable">For My Favorite Person</h2>
-   <p>CLICK TO UNSEAL</p>
-   <div style="font-size:28px;margin-top:20px">✉</div>
-  </div>
-
-  <div class="letter editable" id="letterText">To my dearest,
-
-Happy second monthsary.
-
-Two months might sound like a short time, but somehow, you've managed to become such a special part of my everyday life.
-
-Thank you for every conversation, every little story, every laugh, and all the moments we've shared.
-
-I know we aren't perfect, and there will always be things for us to learn about each other. But I hope we never stop trying to understand one another.
-
-I don't need everything to be perfect. I just want something genuine, something we can grow together.
-
-Thank you for being here. I'm really glad our paths crossed.
-
-Here's to our second month, and hopefully all the months waiting ahead.
-
-With love,
-Yours ♡</div>
- </div>
- <button class="btn back" onclick="go('music')">← BACK</button>
- <button class="btn next" onclick="go('reasons')">NEXT →</button>
-</section>
-
-<!-- REASONS -->
-<section class="page" id="reasons">
- <div class="nav"><span class="editable">A PAGE ABOUT YOU</span><span>04 / 05</span></div>
- <p class="small editable">A few things worth mentioning</p>
- <h2 class="editable">Why You.</h2>
-
- <div style="margin-top:18px;text-align:center">
-  <button class="btn owner-only" onclick="addReason()">+ ADD REASON</button>
- </div>
-
- <div class="reasons" id="reasonsList">
-  <div class="reason"><span class="editable">Your smile</span><span>01</span></div>
-  <div class="reason"><span class="editable">Your silly little jokes</span><span>02</span></div>
-  <div class="reason"><span class="editable">The way you care</span><span>03</span></div>
-  <div class="reason"><span class="editable">Your patience</span><span>04</span></div>
-  <div class="reason"><span class="editable">Your little stories</span><span>05</span></div>
-  <div class="reason"><span class="editable">The way you make me laugh</span><span>06</span></div>
-  <div class="reason"><span class="editable">Simply being yourself</span><span>07</span></div>
- </div>
-
- <p class="editable" style="text-align:center;font-family:'Cormorant Garamond';font-style:italic;font-size:22px">
-  And so many more things I cannot put into words.
- </p>
- <button class="btn back" onclick="go('letter')">← BACK</button>
- <button class="btn next" onclick="go('final')">FINISH →</button>
-</section>
-
-<!-- FINAL -->
-<section class="page final" id="final">
- <div>
-  <p class="small editable">03 December 2026</p>
-  <div class="line"></div>
-  <h1 class="editable">Two months,<br>a million memories.</h1>
-  <div class="line"></div>
-  <p class="editable" style="font-size:12px;color:#b8c4d2">
-   Thank you for being part of my story.
-   <br>I'm looking forward to everything ahead of us.
-  </p>
-  <p class="signature editable">With all my love, always.</p>
-  <p class="editable" style="margin-top:45px;font-size:10px;letter-spacing:3px;color:#b8c4d2">
-   END OF CHAPTER 02 · NOT THE END
-  </p>
-  <button class="btn" style="margin-top:35px" onclick="go('home')">READ AGAIN ↗</button>
- </div>
-</section>
-
-<script>
-// GANTI KODE RAHASIA OWNER DI SINI:
-const OWNER_CODE = "2026";
-
-function unlockOwner(){
- if(document.body.classList.contains('owner-mode')) return;
- const code = prompt("Enter Owner Code:");
- if(code === OWNER_CODE){
-  document.body.classList.add('owner-mode');
-  document.querySelectorAll('.editable').forEach(el => {
-   el.setAttribute('contenteditable', 'true');
-  });
-  alert("Owner Mode Active! Klik teks mana pun untuk mengedit, tambah foto, atau tempel link Spotify/YouTube.");
- } else if(code !== null) {
-  alert("Wrong code.");
- }
-}
-
-function exitOwner(){
- document.body.classList.remove('owner-mode');
- document.querySelectorAll('.editable').forEach(el => {
-  el.removeAttribute('contenteditable');
- });
-}
-
-function go(id){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- window.scrollTo({top:0,behavior:'smooth'});
-}
-
-function upload(input){
- const file=input.files[0];
- if(!file)return;
- const parent=input.parentElement;
- const img=parent.querySelector('img');
- const placeholder=parent.querySelector('.placeholder');
- const reader = new FileReader();
- reader.onload = function(e){
-  img.src = e.target.result;
-  img.classList.add('has-img');
-  if(placeholder) placeholder.style.display='none';
- };
- reader.readAsDataURL(file);
-}
-
-function addPhotoSlot(){
- const grid = document.getElementById('galleryGrid');
- const count = grid.children.length + 1;
- const num = count < 10 ? '0' + count : count;
- const div = document.createElement('div');
- div.className = 'photo';
- div.innerHTML = `
-  <button class="del-photo owner-only" onclick="removePhoto(this)">✕</button>
-  <div class="placeholder">${num}</div>
-  <img alt="Memory ${count}">
-  <input class="owner-only" type="file" accept="image/*" onchange="upload(this)">
-  <p class="editable" contenteditable="true">New memory caption.</p>
- `;
- grid.appendChild(div);
-}
-
-function removePhoto(btn){
- if(confirm("Hapus bingkai foto ini?")){
-  btn.parentElement.remove();
-  renumberPhotos();
- }
-}
-
-function renumberPhotos(){
- document.querySelectorAll('#galleryGrid .photo').forEach((card, i) => {
-  const ph = card.querySelector('.placeholder');
-  const num = (i + 1) < 10 ? '0' + (i + 1) : (i + 1);
-  if(ph) ph.textContent = num;
- });
-}
-
-function addReason(){
- const list = document.getElementById('reasonsList');
- const count = list.children.length + 1;
- const num = count < 10 ? '0' + count : count;
- const div = document.createElement('div');
- div.className = 'reason';
- div.innerHTML = `<span class="editable" contenteditable="true">Another reason I love you</span><span>${num}</span>`;
- list.appendChild(div);
-}
-
-function openLetter(){
- document.getElementById('letterText').style.display='block';
- document.getElementById('envelope').style.display='none';
-}
-
-// KONVERSI LINK SPOTIFY / YOUTUBE KE EMBED PLAYER
-function applySongLink(){
- const url = document.getElementById('songUrlInput').value.trim();
- const container = document.getElementById('embedContainer');
- if(!url){
-  alert("Tempel link Spotify atau YouTube dulu.");
-  return;
- }
-
- // Cek Spotify (track, playlist, album)
- const spotifyMatch = url.match(/open\.spotify\.com\/(track|playlist|album)\/([a-zA-Z0-9]+)/);
- if(spotifyMatch){
-  const type = spotifyMatch[1];
-  const id = spotifyMatch[2];
-  const height = type === 'track' ? '152' : '352';
-  container.innerHTML = `<iframe src="https://open.spotify.com/embed/${type}/${id}?utm_source=generator" height="${height}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
-  return;
- }
-
- // Cek YouTube / YouTube Music
- const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
- if(ytMatch){
-  const id = ytMatch[1];
-  container.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}" height="215" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-  return;
- }
-
- alert("Link tidak dikenali. Pastikan pakai link dari Spotify (track/playlist) atau YouTube.");
-}
-
-// SIMPAN PERUBAHAN MENJADI KODE HTML SIAP KIRIM
-function exportCode(){
- const clone = document.documentElement.cloneNode(true);
- clone.querySelector('body').classList.remove('owner-mode');
- clone.querySelectorAll('.editable').forEach(el => el.removeAttribute('contenteditable'));
- clone.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
- clone.querySelector('#home').classList.add('active');
- clone.querySelector('#letterText').style.display = 'none';
- clone.querySelector('#envelope').style.display = 'block';
-
- const finalHTML = "<!DOCTYPE html>\n" + clone.outerHTML;
- navigator.clipboard.writeText(finalHTML).then(() => {
-  alert("Berhasil! Kode HTML terbaru (beserta foto, lagu, & teks yang sudah kamu edit) sudah disalin ke clipboard. Tinggal paste ke file HTML kamu sebelum di-upload!");
- }).catch(() => {
-  prompt("Salin semua kode di bawah ini:", finalHTML);
- });
-}
-</script>
-
-</body>
-  </html>
+   <div class="placeholder" style="display: none;">01</div>
+   <img alt="Memory 1" src="data:image/jpeg;base64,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
