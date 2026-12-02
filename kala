@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You, Always.</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+ --navy:#172847;
+ --blue:#344d70;
+ --dust:#8297b1;
+ --cream:#f1eee6;
+ --paper:#e5e0d5;
+ --silver:#b8c4d2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:var(--navy);
+ color:var(--cream);
+ font-family:'DM Sans',sans-serif;
+ font-weight:300;
+}
+.page{
+ display:none;
+ min-height:100vh;
+ padding:45px 22px 85px;
+ max-width:850px;
+ margin:auto;
+ position:relative;
+ animation:fade .6s ease;
+}
+.page.active{display:block}
+@keyframes fade{
+ from{opacity:0;transform:translateY(10px)}
+ to{opacity:1;transform:translateY(0)}
+}
+button{
+ cursor:pointer;
+ font-family:inherit;
+}
+h1,h2,h3{
+ font-family:'Cormorant Garamond',serif;
+ font-weight:400;
+}
+h1{font-size:clamp(45px,10vw,76px);line-height:1}
+h2{font-size:43px}
+p{line-height:1.8}
+.small{
+ font-size:10px;
+ letter-spacing:4px;
+ color:var(--silver);
+ text-transform:uppercase;
+}
+.line{
+ width:45px;height:1px;
+ background:var(--silver);
+ margin:20px auto;
+}
+.nav{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #71819a55;
+ padding-bottom:17px;
+ margin-bottom:35px;
+ font-size:10px;
+ letter-spacing:2px;
+ color:var(--silver);
+}
+.btn{
+ background:transparent;
+ color:var(--cream);
+ border:1px solid var(--silver);
+ padding:11px 25px;
+ font-size:10px;
+ letter-spacing:2px;
+ transition:.3s;
+}
+.btn:hover{
+ background:var(--cream);
+ color:var(--navy);
+}
+.back{
+ position:absolute;
+ bottom:22px;left:22px;
+}
+.next{
+ position:absolute;
+ bottom:22px;right:22px;
+}
+.cover{
+ min-height:100vh;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ background:
+ linear-gradient(#172847bb,#172847e8),
+ radial-gradient(ellipse at center,#637b9a,#172847);
+}
+.cover.active{display:flex}
+.cover-inner{
+ width:100%;
+ max-width:600px;
+ border:1px solid #b8c4d255;
+ padding:65px 20px;
+ position:relative;
+}
+.cover-inner:before{
+ content:"";
+ position:absolute;
+ inset:10px;
+ border:1px solid #b8c4d233;
+ pointer-events:none;
+}
+.cover h1{margin:25px 0}
+.cover .date{
+ font-size:11px;
+ letter-spacing:4px;
+ color:var(--silver);
+}
+.cover .ornament{
+ font-family:'Cormorant Garamond';
+ font-size:35px;
+ color:var(--silver);
+}
+.cover p{
+ font-size:11px;
+ color:#b9c6d5;
+ margin:15px 0 30px;
+ letter-spacing:1px;
+}
+
+/* OWNER MODE CONTROLS */
+.owner-only{display:none !important;}
+body.owner-mode .owner-only{display:inline-block !important;}
+body.owner-mode input.owner-only,
+body.owner-mode .owner-box.owner-only{display:block !important;}
+
+body.owner-mode [contenteditable="true"]{
+ outline:1px dashed #b8c4d288;
+ padding:2px 5px;
+ border-radius:3px;
+}
+body.owner-mode [contenteditable="true"]:focus{
+ outline:1px solid var(--cream);
+ background:rgba(255,255,255,0.08);
+}
+body.owner-mode .photo [contenteditable="true"]:focus,
+body.owner-mode .letter[contenteditable="true"]:focus,
+body.owner-mode .music-card [contenteditable="true"]:focus{
+ background:rgba(23,40,71,0.08);
+}
+
+.owner-bar{
+ display:none;
+ position:fixed;
+ top:0;left:0;right:0;
+ background:#0f1c33;
+ border-bottom:1px solid var(--silver);
+ padding:10px 16px;
+ z-index:999;
+ justify-content:space-between;
+ align-items:center;
+ font-size:11px;
+ letter-spacing:1px;
+}
+body.owner-mode .owner-bar{display:flex;}
+body.owner-mode{padding-top:48px;}
+
+.owner-trigger{
+ cursor:pointer;
+ opacity:0.7;
+ transition:.3s;
+}
+.owner-trigger:hover{opacity:1;}
+
+/* GALLERY */
+.gallery{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:25px;
+ margin-top:30px;
+}
+.photo{
+ background:var(--cream);
+ padding:9px 9px 24px;
+ color:var(--navy);
+ transform:rotate(-2deg);
+ position:relative;
+}
+.photo:nth-child(even){transform:rotate(2deg)}
+.photo img{
+ width:100%;
+ height:210px;
+ object-fit:cover;
+ display:none;
+}
+.photo img.has-img{
+ display:block;
+}
+.photo .placeholder{
+ height:210px;
+ background:#d1d8df;
+ color:#526681;
+ display:grid;
+ place-items:center;
+ font-family:'Cormorant Garamond';
+ font-size:35px;
+}
+.photo input{
+ width:100%;
+ font-size:10px;
+ margin-top:8px;
+}
+.photo p{
+ text-align:center;
+ font-family:'Cormorant Garamond';
+ font-size:17px;
+ margin-top:8px;
+}
+.del-photo{
+ position:absolute;
+ top:4px;right:4px;
+ background:#8b2635;
+ color:#fff;
+ border:none;
+ font-size:10px;
+ padding:3px 7px;
+ z-index:5;
+}
+input[type=file]{
+ color:var(--navy);
+}
+
+/* LETTER */
+.letter-wrap{
+ max-width:540px;
+ margin:35px auto;
+}
+.envelope{
+ background:#293f60;
+ border:1px solid #9aabc0;
+ padding:65px 15px;
+ text-align:center;
+ cursor:pointer;
+ box-shadow:8px 8px 0 #101e36;
+}
+.envelope h2{font-size:32px}
+.envelope p{
+ font-size:10px;
+ letter-spacing:3px;
+ margin-top:15px;
+}
+.letter{
+ display:none;
+ background:var(--paper);
+ color:#293950;
+ padding:35px 27px;
+ margin-top:20px;
+ font-family:'Cormorant Garamond',serif;
+ font-size:18px;
+ line-height:1.9;
+ white-space:pre-wrap;
+ box-shadow:5px 5px 0 #101e36;
+}
+
+/* MUSIC */
+.music-card{
+ max-width:530px;
+ background:#e6e4de;
+ color:var(--navy);
+ padding:30px 20px;
+ margin:30px auto;
+ text-align:center;
+}
+.vinyl{
+ width:150px;height:150px;
+ margin:18px auto;
+ border-radius:50%;
+ background:repeating-radial-gradient(circle,#101010 0px,#222 3px,#090909 5px);
+ display:grid;
+ place-items:center;
+ animation:spin 8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hole{
+ width:38px;height:38px;
+ border-radius:50%;
+ background:#8faac6;
+ border:4px solid #222;
+}
+.music-card p{font-size:12px;margin:10px}
+.song-input-wrap{
+ margin:16px auto 10px;
+ padding:12px;
+ background:#dad7cf;
+ border:1px dashed #71819a;
+}
+.song-input-wrap input{
+ width:100%;
+ padding:9px 10px;
+ font-size:12px;
+ border:1px solid #8297b1;
+ background:#fff;
+ color:var(--navy);
+ margin-bottom:8px;
+ font-family:inherit;
+}
+.embed-box{
+ margin-top:16px;
+ width:100%;
+}
+.embed-box iframe{
+ width:100%;
+ border:none;
+ border-radius:10px;
+ display:block;
+}
+.embed-empty{
+ padding:20px 12px;
+ border:1px dashed #8297b1;
+ color:#526681;
+ font-size:12px;
+}
+
+/* REASONS */
+.reasons{
+ max-width:570px;
+ margin:35px auto;
+ border-top:1px solid #b8c4d255;
+}
+.reason{
+ padding:17px 5px;
+ border-bottom:1px solid #b8c4d255;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ font-family:'Cormorant Garamond';
+ font-size:21px;
+}
+.reason span:last-child{color:var(--silver)}
+
+/* END */
+.final{
+ min-height:70vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+}
+.final h1{font-style:italic}
+.final .signature{
+ font-family:'Cormorant Garamond';
+ font-style:italic;
+ font-size:23px;
+ margin-top:30px;
+ color:var(--silver);
+}
+@media(max-width:500px){
+ .page{padding:30px 18px 85px}
+ .gallery{gap:13px}
+ .photo img,.photo .placeholder{height:155px}
+ .reason{font-size:18px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- OWNER TOP BAR -->
+<div class="owner-bar" id="ownerBar">
+ <span>✦ OWNER EDIT MODE</span>
+ <div style="display:flex;gap:8px">
+  <button class="btn" style="padding:5px 12px;font-size:9px" onclick="exportCode()">SAVE & COPY CODE</button>
+  <button class="btn" style="padding:5px 12px;font-size:9px;border-color:#d97777;color:#f5b7b7" onclick="exitOwner()">EXIT</button>
+ </div>
+</div>
+
+<!-- COVER -->
+<section class="page cover active" id="home">
+ <div class="cover-inner">
+  <div class="ornament editable">✦</div>
+  <p class="small editable">A little something for you</p>
+  <h1 class="editable">Two Months<br><i>With You.</i></h1>
+  <div class="line"></div>
+  <p class="date editable">03 DECEMBER 2026</p>
+  <p class="editable">Every little moment has become a memory worth keeping.</p>
+  <button class="btn" onclick="go('gallery')">OPEN THIS GIFT ↗</button>
+  <p class="small owner-trigger" style="margin-top:35px" onclick="unlockOwner()" title="Owner Access">MADE WITH LOVE</p>
+ </div>
+</section>
+
+<!-- GALLERY -->
+<section class="page" id="gallery">
+ <div class="nav">
+  <span class="editable">OUR ARCHIVE</span>
+  <span>01 / 05</span>
+ </div>
+ <p class="small editable">A collection of us</p>
+ <h2 class="editable">Photographs.</h2>
+ <p class="editable" style="font-size:12px;color:#b8c4d2;margin-top:8px">
+  Little frames of my favorite person.
+ </p>
+
+ <div style="margin-top:18px">
+  <button class="btn owner-only" onclick="addPhotoSlot()">+ ADD PHOTO</button>
+ </div>
+
+ <div class="gallery" id="galleryGrid">
+  <div class="photo">
+   <button class="del-photo owner-only" onclick="removePhoto(this)">✕</button>
+   <div class="placeholder">01</div>
+   <img alt="Memory 1">
+   <input class="owner-only" type="file" accept="image/*" onchange="upload(this)">
+   <p class="editable">My favorite view.</p>
+  </div>
+  <div class="photo">
+   <button class="del-photo owner-only" onclick="removePhoto(this)">✕</button>
+   <div class="placeholder">02</div>
+   <img alt="Memory 2">
+   <input class="owner-only" type="file" accept="image/*" onchange="upload(this)">
+   <p class="editable">You & me.</p>
+  </div>
+  <div class="photo">
+   <button class="del-photo owner-only" onclick="removePhoto(this)">✕</button>
+   <div class="placeholder">03</div>
+   <img alt="Memory 3">
+   <input class="owner-only" type="file" accept="image/*" onchange="upload(this)">
+   <p class="editable">A lovely memory.</p>
+  </div>
+  <div class="photo">
+   <button class="del-photo owner-only" onclick="removePhoto(this)">✕</button>
+   <div class="placeholder">04</div>
+   <img alt="Memory 4">
+   <input class="owner-only" type="file" accept="image/*" onchange="upload(this)">
+   <p class="editable">Forever saved.</p>
+  </div>
+ </div>
+ <button class="btn back" onclick="go('home')">← BACK</button>
+ <button class="btn next" onclick="go('music')">NEXT →</button>
+</section>
+
+<!-- MUSIC -->
+<section class="page" id="music">
+ <div class="nav"><span class="editable">OUR SOUNDTRACK</span><span>02 / 05</span></div>
+ <p class="small editable">A song for us</p>
+ <h2 class="editable">Press Play.</h2>
+ <p class="editable" style="font-size:12px;color:#b8c4d2">Some songs will always remind me of you.</p>
+
+ <div class="music-card">
+  <p class="small editable" style="color:#526681">NOW PLAYING</p>
+  <div class="vinyl">
+   <div class="hole"></div>
+  </div>
+  <h2 class="editable" style="font-size:25px" id="songName">Our favorite song</h2>
+  <p class="editable">03.12.2026 · SIDE A</p>
+
+  <!-- KHUSUS OWNER UNTUK TEMPEL LINK SPOTIFY / YOUTUBE -->
+  <div class="song-input-wrap owner-box owner-only">
+   <p style="font-size:10px;letter-spacing:1px;margin:0 0 6px;color:#293950">TEMPEL LINK SPOTIFY ATAU YOUTUBE:</p>
+   <input type="text" id="songUrlInput" placeholder="https://open.spotify.com/track/... atau https://youtu.be/...">
+   <button class="btn" style="background:#253d60;color:white;padding:8px 18px" onclick="applySongLink()">SET SONG</button>
+  </div>
+
+  <!-- TEMPAT PLAYER MUNCUL -->
+  <div class="embed-box" id="embedContainer">
+   <div class="embed-empty">No song linked yet.</div>
+  </div>
+ </div>
+
+ <button class="btn back" onclick="go('gallery')">← BACK</button>
+ <button class="btn next" onclick="go('letter')">NEXT →</button>
+</section>
+
+<!-- LETTER -->
+<section class="page" id="letter">
+ <div class="nav"><span class="editable">PERSONAL CORRESPONDENCE</span><span>03 / 05</span></div>
+ <p class="small editable">Written for you</p>
+ <h2 class="editable">Dear, You.</h2>
+
+ <div class="letter-wrap">
+  <div class="envelope" onclick="openLetter()" id="envelope">
+   <p class="editable">PRIVATE LETTER</p>
+   <h2 class="editable">For My Favorite Person</h2>
+   <p>CLICK TO UNSEAL</p>
+   <div style="font-size:28px;margin-top:20px">✉</div>
+  </div>
+
+  <div class="letter editable" id="letterText">To my dearest,
+
+Happy second monthsary.
+
+Two months might sound like a short time, but somehow, you've managed to become such a special part of my everyday life.
+
+Thank you for every conversation, every little story, every laugh, and all the moments we've shared.
+
+I know we aren't perfect, and there will always be things for us to learn about each other. But I hope we never stop trying to understand one another.
+
+I don't need everything to be perfect. I just want something genuine, something we can grow together.
+
+Thank you for being here. I'm really glad our paths crossed.
+
+Here's to our second month, and hopefully all the months waiting ahead.
+
+With love,
+Yours ♡</div>
+ </div>
+ <button class="btn back" onclick="go('music')">← BACK</button>
+ <button class="btn next" onclick="go('reasons')">NEXT →</button>
+</section>
+
+<!-- REASONS -->
+<section class="page" id="reasons">
+ <div class="nav"><span class="editable">A PAGE ABOUT YOU</span><span>04 / 05</span></div>
+ <p class="small editable">A few things worth mentioning</p>
+ <h2 class="editable">Why You.</h2>
+
+ <div style="margin-top:18px;text-align:center">
+  <button class="btn owner-only" onclick="addReason()">+ ADD REASON</button>
+ </div>
+
+ <div class="reasons" id="reasonsList">
+  <div class="reason"><span class="editable">Your smile</span><span>01</span></div>
+  <div class="reason"><span class="editable">Your silly little jokes</span><span>02</span></div>
+  <div class="reason"><span class="editable">The way you care</span><span>03</span></div>
+  <div class="reason"><span class="editable">Your patience</span><span>04</span></div>
+  <div class="reason"><span class="editable">Your little stories</span><span>05</span></div>
+  <div class="reason"><span class="editable">The way you make me laugh</span><span>06</span></div>
+  <div class="reason"><span class="editable">Simply being yourself</span><span>07</span></div>
+ </div>
+
+ <p class="editable" style="text-align:center;font-family:'Cormorant Garamond';font-style:italic;font-size:22px">
+  And so many more things I cannot put into words.
+ </p>
+ <button class="btn back" onclick="go('letter')">← BACK</button>
+ <button class="btn next" onclick="go('final')">FINISH →</button>
+</section>
+
+<!-- FINAL -->
+<section class="page final" id="final">
+ <div>
+  <p class="small editable">03 December 2026</p>
+  <div class="line"></div>
+  <h1 class="editable">Two months,<br>a million memories.</h1>
+  <div class="line"></div>
+  <p class="editable" style="font-size:12px;color:#b8c4d2">
+   Thank you for being part of my story.
+   <br>I'm looking forward to everything ahead of us.
+  </p>
+  <p class="signature editable">With all my love, always.</p>
+  <p class="editable" style="margin-top:45px;font-size:10px;letter-spacing:3px;color:#b8c4d2">
+   END OF CHAPTER 02 · NOT THE END
+  </p>
+  <button class="btn" style="margin-top:35px" onclick="go('home')">READ AGAIN ↗</button>
+ </div>
+</section>
+
+<script>
+// GANTI KODE RAHASIA OWNER DI SINI:
+const OWNER_CODE = "2026";
+
+function unlockOwner(){
+ if(document.body.classList.contains('owner-mode')) return;
+ const code = prompt("Enter Owner Code:");
+ if(code === OWNER_CODE){
+  document.body.classList.add('owner-mode');
+  document.querySelectorAll('.editable').forEach(el => {
+   el.setAttribute('contenteditable', 'true');
+  });
+  alert("Owner Mode Active! Klik teks mana pun untuk mengedit, tambah foto, atau tempel link Spotify/YouTube.");
+ } else if(code !== null) {
+  alert("Wrong code.");
+ }
+}
+
+function exitOwner(){
+ document.body.classList.remove('owner-mode');
+ document.querySelectorAll('.editable').forEach(el => {
+  el.removeAttribute('contenteditable');
+ });
+}
+
+function go(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function upload(input){
+ const file=input.files[0];
+ if(!file)return;
+ const parent=input.parentElement;
+ const img=parent.querySelector('img');
+ const placeholder=parent.querySelector('.placeholder');
+ const reader = new FileReader();
+ reader.onload = function(e){
+  img.src = e.target.result;
+  img.classList.add('has-img');
+  if(placeholder) placeholder.style.display='none';
+ };
+ reader.readAsDataURL(file);
+}
+
+function addPhotoSlot(){
+ const grid = document.getElementById('galleryGrid');
+ const count = grid.children.length + 1;
+ const num = count < 10 ? '0' + count : count;
+ const div = document.createElement('div');
+ div.className = 'photo';
+ div.innerHTML = `
+  <button class="del-photo owner-only" onclick="removePhoto(this)">✕</button>
+  <div class="placeholder">${num}</div>
+  <img alt="Memory ${count}">
+  <input class="owner-only" type="file" accept="image/*" onchange="upload(this)">
+  <p class="editable" contenteditable="true">New memory caption.</p>
+ `;
+ grid.appendChild(div);
+}
+
+function removePhoto(btn){
+ if(confirm("Hapus bingkai foto ini?")){
+  btn.parentElement.remove();
+  renumberPhotos();
+ }
+}
+
+function renumberPhotos(){
+ document.querySelectorAll('#galleryGrid .photo').forEach((card, i) => {
+  const ph = card.querySelector('.placeholder');
+  const num = (i + 1) < 10 ? '0' + (i + 1) : (i + 1);
+  if(ph) ph.textContent = num;
+ });
+}
+
+function addReason(){
+ const list = document.getElementById('reasonsList');
+ const count = list.children.length + 1;
+ const num = count < 10 ? '0' + count : count;
+ const div = document.createElement('div');
+ div.className = 'reason';
+ div.innerHTML = `<span class="editable" contenteditable="true">Another reason I love you</span><span>${num}</span>`;
+ list.appendChild(div);
+}
+
+function openLetter(){
+ document.getElementById('letterText').style.display='block';
+ document.getElementById('envelope').style.display='none';
+}
+
+// KONVERSI LINK SPOTIFY / YOUTUBE KE EMBED PLAYER
+function applySongLink(){
+ const url = document.getElementById('songUrlInput').value.trim();
+ const container = document.getElementById('embedContainer');
+ if(!url){
+  alert("Tempel link Spotify atau YouTube dulu.");
+  return;
+ }
+
+ // Cek Spotify (track, playlist, album)
+ const spotifyMatch = url.match(/open\.spotify\.com\/(track|playlist|album)\/([a-zA-Z0-9]+)/);
+ if(spotifyMatch){
+  const type = spotifyMatch[1];
+  const id = spotifyMatch[2];
+  const height = type === 'track' ? '152' : '352';
+  container.innerHTML = `<iframe src="https://open.spotify.com/embed/${type}/${id}?utm_source=generator" height="${height}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
+  return;
+ }
+
+ // Cek YouTube / YouTube Music
+ const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+ if(ytMatch){
+  const id = ytMatch[1];
+  container.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}" height="215" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+  return;
+ }
+
+ alert("Link tidak dikenali. Pastikan pakai link dari Spotify (track/playlist) atau YouTube.");
+}
+
+// SIMPAN PERUBAHAN MENJADI KODE HTML SIAP KIRIM
+function exportCode(){
+ const clone = document.documentElement.cloneNode(true);
+ clone.querySelector('body').classList.remove('owner-mode');
+ clone.querySelectorAll('.editable').forEach(el => el.removeAttribute('contenteditable'));
+ clone.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+ clone.querySelector('#home').classList.add('active');
+ clone.querySelector('#letterText').style.display = 'none';
+ clone.querySelector('#envelope').style.display = 'block';
+
+ const finalHTML = "<!DOCTYPE html>\n" + clone.outerHTML;
+ navigator.clipboard.writeText(finalHTML).then(() => {
+  alert("Berhasil! Kode HTML terbaru (beserta foto, lagu, & teks yang sudah kamu edit) sudah disalin ke clipboard. Tinggal paste ke file HTML kamu sebelum di-upload!");
+ }).catch(() => {
+  prompt("Salin semua kode di bawah ini:", finalHTML);
+ });
+}
+</script>
+
+</body>
+  </html>
